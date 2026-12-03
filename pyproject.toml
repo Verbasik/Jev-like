@@ -1,0 +1,32 @@
+[project]
+name = "jev-like"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "datasets==4.8.5",
+    "huggingface-hub",
+    "numpy",
+    "peft==0.21.2",
+    "torch==2.11.0+cu128",
+    "transformers==5.17.0",
+]
+
+[dependency-groups]
+notebooks = [
+    "ipykernel",
+    "matplotlib",
+    "pandas",
+]
+
+[tool.uv]
+package = false
+default-groups = ["notebooks"]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
